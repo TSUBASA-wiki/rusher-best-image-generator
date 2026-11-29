@@ -26,8 +26,11 @@ function calculate_rating(original_cc, original_acc, original_d) {
   if (84 <= acc && acc <= 86) {
     var m = 0
   }
-  if (86 < acc && acc < 100) {
-    var m = ((acc - 86) / 8) ** 3
+  if (86 < acc && acc <= 95) {
+    var m = (acc - 86) / 18;
+  }
+  if (95 < acc && acc < 100) {
+    var m = acc - 94
   }
   if (acc === 100) {
     var m = 8
@@ -165,7 +168,7 @@ function generate_image(){
   const template_playerinfo = document.getElementById("player_info")
   const clone_template_playerinfo = template_playerinfo.content.cloneNode(true)
   clone_template_playerinfo.querySelector(".player_name").textContent = document.getElementById("playername_input").value
-  clone_template_playerinfo.querySelector(".player_rating").textContent = calculate_rating_sum()
+  clone_template_playerinfo.querySelector(".player_rating").textContent = calculate_rating_sum().toFixed(2)
   document.getElementById("img_player_info").appendChild(clone_template_playerinfo)
   const template_rankcard = document.getElementById("song_ranks")
   const best_songs = the_ratings.sort((a, b) => b.rating - a.rating)
@@ -194,8 +197,8 @@ function generate_image(){
     document.getElementById("img_best_songs").appendChild(clone_rankcard)
   }
   const generatebutton = document.getElementById("generatebutton")
-  generatebutton.hidden = ""
+  generatebutton.hidden = true
   const downloadbutton = document.getElementById("downloadbutton").content.cloneNode(true)
-  document.appendChild(downloadbutton)
+  document.body.appendChild(downloadbutton)
 }
 init()

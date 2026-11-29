@@ -3,19 +3,25 @@
     <head>
         <meta charset="utf-8"/>
         <title>RUSHER Rating Tool</title>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
         <script>
-        const onClickDownload = () => {
-        const target = document.getElementById("img-container");
-        if (target) {
-          html2canvas(target).then((canvas) => {
+            const onClickDownload = async () => {
+                const target = document.getElementById("img-container");
+                if (!target) return;
+
+                await document.fonts.ready;
+
+                const dataUrl = await domtoimage.toPng(target, {
+                    width: target.offsetWidth,
+                    height: target.offsetHeight,
+                });
+            var now = new Date()
             const downloadLink = document.createElement("a");
-            downloadLink.href = canvas.toDataURL("image/png");
-            downloadLink.download = "target.png";
+            downloadLink.href = dataUrl;
+            downloadLink.download = `RUSHER_${now.getFullYear()}_${now.getMonth()}${now.getDate()}${now.getHours()}.png`;
             downloadLink.click();
-          });
-        }
-      };      
+        };
+        </script>
     </script>
         <style>
             #song-container{
@@ -125,8 +131,11 @@
             }
             #img-container{
                 width: 1200px;
-                height: 1200px;
-                background-color: rgba(0, 255, 128, 0.709);
+                height: 1400px;
+                background-color: rgba(177, 166, 166, 0.709);
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
             }
             #img_best_songs{
                 display: grid;
@@ -165,6 +174,8 @@
                 min-width: 0px;
                 align-self: center;
                 font-weight: bold;
+                line-height: 1.4;
+                padding-bottom: 1px;
             }
             .ohmygod{
                 text-align: center;
@@ -184,6 +195,7 @@
                 text-align: center;
                 align-self: center;
                 display: block;
+                padding-bottom: 20px;
             }
             input[type=number] {
                 -moz-appearance: textfield;
@@ -230,8 +242,8 @@
         </template>
         <template id="player_info">
             <div class="player_info">
-                <label>Player Name:</label><span class="player_name"></span><br>
-                <label>Rating:</label><span class="player_rating"></span>
+                <div><label>Player Name:</label><span class="player_name"></span></div>
+                <div><label>Rating:</label><span class="player_rating"></span></div>
             </div>
         </template>
         <template id="song_ranks">
